@@ -72,9 +72,12 @@ swap_size_mb = 512
   # com "stop", nunca o teve.
   auto_stop_machines = "stop"
   auto_start_machines = true
-  # Uma máquina sempre acordada: a galeria não quer o primeiro
-  # visitante do dia à espera de um arranque a frio.
-  min_machines_running = 1
+  # Zero máquinas obrigatórias: sem visitas, a máquina pára e deixa de
+  # se pagar CPU e RAM; a próxima visita acorda-a em 2 a 3 segundos.
+  # Com 1 pagava-se o mês inteiro por um site que ainda não tem tráfego
+  # (425 pedidos em 30 dias, na auditoria de 20/11/2026). Voltar a 1 no
+  # dia em que www.contagiarte.pt apontar para aqui.
+  min_machines_running = 0
   processes = ["app"]
 
   # Sem bloco de concorrência, por ora. Com `type = "requests"` e um
